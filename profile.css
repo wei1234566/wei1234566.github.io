@@ -1,3 +1,8 @@
+/* =========================================================
+   profile.css — 完整版（含新版导航 + 响应式布局）
+   版本：20261223c
+   ========================================================= */
+
 /* 全局基础 */
 * {
   box-sizing: border-box;
@@ -26,66 +31,92 @@ img {
   animation: slide-up 0.5s ease-out;
 }
 
-/* 导航栏 */
+/* ===== 导航栏：新版设计 ===== */
 .navbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  background-color: #007BFF;
-  padding: 10px 20px;
-  border-radius: 5px;
-  margin-bottom: 30px;
+  gap: 12px 20px;
+  padding: 14px 22px;
+  margin-bottom: 32px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #eef0f4;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .nav-left {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 4px 14px;
   min-width: 0;
 }
 
 .nav-left .interest-label {
-  color: #fff;
-  font-size: 1.2rem;
-  margin-right: 5px;
-  font-weight: bold;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-right: 4px;
   white-space: nowrap;
 }
 
 .nav-left a {
-  color: #fff;
+  position: relative;
+  color: #334155;
   text-decoration: none;
-  font-size: 1.1rem;
-  padding: 5px 10px;
-  border-radius: 3px;
-  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 4px;
+  transition: color 0.25s ease;
   white-space: nowrap;
 }
 
+.nav-left a::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: #2563eb;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
 .nav-left a:hover {
-  background-color: #fff;
-  color: #007BFF;
+  color: #2563eb;
+}
+
+.nav-left a:hover::after {
+  transform: scaleX(1);
 }
 
 .btn-back {
-  padding: 10px 20px;
-  font-size: 1rem;
-  background-color: #6c757d;
-  color: #fff;
-  border: none;
-  border-radius: 5px;
+  padding: 9px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
   cursor: pointer;
-  margin-left: 20px;
   flex-shrink: 0;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .btn-back:hover {
-  background-color: #343a40;
-  transform: scale(1.05);
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
 }
 
 /* 内容区域 */
@@ -289,13 +320,15 @@ input[type="submit"]:hover {
   }
 
   .navbar {
-    padding: 12px;
     flex-direction: column;
     align-items: stretch;
+    padding: 14px;
+    gap: 10px;
   }
 
   .nav-left {
     justify-content: center;
+    gap: 4px 10px;
   }
 
   .btn-back {
@@ -336,19 +369,31 @@ input[type="submit"]:hover {
 /* 手机端 */
 @media (max-width: 480px) {
   .nav-left {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
   }
 
   .nav-left .interest-label {
+    width: 100%;
     text-align: center;
     margin: 0 0 4px;
   }
 
   .nav-left a {
-    width: 100%;
-    text-align: center;
-    margin: 4px 0;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-radius: 999px;
+  }
+
+  .nav-left a::after {
+    display: none;
+  }
+
+  .nav-left a:hover {
+    background: #e2e8f0;
+    color: #2563eb;
   }
 
   .content-box h3 {
@@ -382,16 +427,3 @@ input[type="submit"]:hover {
     font-size: 1rem;
   }
 }
-
-
-
-
-
-
-  
-  
-
-  
-   
-  
-  
